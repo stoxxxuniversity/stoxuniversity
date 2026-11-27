@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stox University – Swing Trading Education</title>
+<meta name="description" content="Learn equity trading the right way — charts, price action, risk management and trading discipline, explained in simple language. Join the free Stox University Telegram community.">
+<meta property="og:title" content="Stox University – Free Telegram Community">
+<meta property="og:description" content="Learn swing &amp; positional trading with simple price-action methods.">
+<meta property="og:image" content="https://i.ibb.co/rKbkpJvd/Picsart-26-11-26-00-26-55-413.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://i.ibb.co/rKbkpJvd/Picsart-26-11-26-00-26-55-413.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Poppins',sans-serif;background:#0a0f1c;color:#e6eaf2;line-height:1.6;
+    background-image:radial-gradient(circle at 20% 0%,rgba(0,200,120,.12),transparent 45%),radial-gradient(circle at 90% 30%,rgba(0,140,255,.10),transparent 40%)}
+  .su-wrap{max-width:900px;margin:0 auto;padding:40px 20px 30px}
+  .su-section{margin-bottom:48px;text-align:center}
+
+  /* LOGO */
+  .su-logo{width:150px;height:150px;margin:0 auto 20px;border-radius:28px;background:#111a2e;
+    border:2px solid rgba(0,214,128,.5);box-shadow:0 0 35px rgba(0,214,128,.25);
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .su-logo img{width:100%;height:100%;object-fit:cover}
+
+  /* BRAND */
+  .su-brand{font-size:44px;font-weight:800;letter-spacing:1px}
+  .su-b1{color:#00d680}
+  .su-b2{color:#ffffff}
+  .su-tag{font-size:15px;color:#9aa7bf;margin-top:4px}
+
+  /* CARDS */
+  .su-card{background:#111a2e;border:1px solid #1f2a44;border-radius:18px;padding:28px 24px}
+  .su-h2{font-size:26px;font-weight:700;margin-bottom:14px;color:#fff}
+  .su-h2 b{color:#00d680}
+
+  /* HERO TEXT */
+  .su-pill{display:inline-block;font-size:14px;font-weight:600;color:#00d680;background:rgba(0,214,128,.12);
+    padding:9px 20px;border-radius:50px;margin-bottom:16px}
+  .su-hero-h{font-size:38px;font-weight:800;line-height:1.2;color:#fff;margin-bottom:14px}
+  .su-hero-h b{color:#00d680}
+  .su-hero p{font-size:16px;color:#9aa7bf;max-width:620px;margin:0 auto}
+  .su-light .su-pill{color:#0e7a4f;background:#e6f6ee}
+  .su-light .su-hero-h{color:#0f1f1a}
+  .su-light .su-hero-h b{color:#14a06a}
+  .su-light .su-hero p{color:#5f6b68}
+  @media(max-width:720px){.su-hero-h{font-size:30px}}
+
+  /* QUESTION */
+  .su-q{font-size:22px;font-weight:600;margin-bottom:18px}
+  .su-msg{font-size:14px;color:#00d680;margin-top:14px;min-height:22px}
+
+  /* TELEGRAM */
+  .su-tg{display:inline-flex;align-items:center;gap:12px;font-family:inherit;font-size:19px;font-weight:700;
+    padding:16px 42px;border-radius:50px;border:none;cursor:pointer;color:#fff;
+    background:linear-gradient(90deg,#229ED9,#1a7fc0);box-shadow:0 8px 28px rgba(34,158,217,.35);transition:.25s}
+  .su-tg:hover:not(:disabled){transform:translateY(-2px)}
+  .su-tg:disabled{background:#2a3349;color:#7c8aa5;box-shadow:none;cursor:not-allowed}
+  .su-tg svg{width:24px;height:24px;fill:currentColor}
+  .su-tg-note{font-size:13px;color:#7c8aa5;margin-top:10px}
+
+  /* JOIN BOX */
+  .su-joinbox{border:2px solid #00d680;border-radius:22px;padding:34px 22px 28px;box-shadow:0 0 30px rgba(0,214,128,.10)}
+  .su-qwrap{border:2px solid transparent;border-radius:16px;padding:6px 4px 4px;margin-bottom:6px;transition:.3s}
+  .su-step{font-size:13px;font-weight:700;letter-spacing:3px;color:#00d680;margin-bottom:8px}
+  .su-q{display:block;font-size:24px;font-weight:700;margin-bottom:18px}
+  .su-joinbox .su-msg{font-weight:500;font-size:15px;margin-top:8px;min-height:0}
+  .su-joinbox .su-msg:empty{display:none}
+  .su-joinbox .su-tg{width:100%;justify-content:center;border-radius:16px;padding:18px 20px}
+  .su-tg-note{font-size:14px;color:#8f9bb3;margin-top:14px}
+  .su-tg-note:empty{display:none}
+  .su-trust{font-size:14px;color:#8f9bb3;margin-top:10px}
+  .su-select{font-family:inherit;font-size:17px;font-weight:600;width:100%;padding:16px 48px 16px 18px;
+    border-radius:16px;border:2px solid rgba(0,214,128,.55);background:rgba(0,214,128,.06);color:#e6eaf2;cursor:pointer;outline:none;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300d680'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;background-size:24px}
+  .su-select:focus{border-color:#00d680}
+  .su-select option{background:#0d1526;color:#e6eaf2}
+
+  /* Telegram button blink */
+  /* Slow ripple around the button edge (button itself stays still) */
+  .su-blink{position:relative;animation:suRipple 2.8s ease-out infinite}
+  @keyframes suRipple{
+    0%{box-shadow:0 8px 28px rgba(34,158,217,.35),0 0 0 0 rgba(34,158,217,.55)}
+    70%{box-shadow:0 8px 28px rgba(34,158,217,.35),0 0 0 16px rgba(34,158,217,0)}
+    100%{box-shadow:0 8px 28px rgba(34,158,217,.35),0 0 0 16px rgba(34,158,217,0)}
+  }
+
+  @media (prefers-reduced-motion: reduce){.su-blink{animation:none}.su-grid{scroll-behavior:auto}}
+
+  /* Question blink (when Telegram clicked without answering) */
+  .su-qblink{animation:suQBlink .45s ease-in-out 4}
+  @keyframes suQBlink{
+    0%,100%{border-color:transparent;background:transparent}
+    50%{border-color:#ff4d6d;background:rgba(255,77,109,.12)}
+  }
+  .su-msg.su-err{color:#ff4d6d}
+
+  /* PATTERNS */
+  /* Carousel */
+  .su-car{position:relative}
+  .su-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 8px}
+  .su-grid::-webkit-scrollbar{display:none}
+  .su-grid .su-pat{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
+  .su-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;
+    border:1px solid #1f2a44;background:#111a2e;color:#00d680;font-size:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .su-prev{left:-14px}.su-next{right:-14px}
+  .su-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .su-dot{width:8px;height:8px;border-radius:8px;background:#2b3858;border:none;cursor:pointer;transition:.3s;padding:0}
+  .su-dot.on{width:24px;background:#00d680}
+  .su-light .su-arrow{background:#fff;border-color:#dde3ee;color:#0e8a5a;box-shadow:0 4px 14px rgba(20,40,80,.12)}
+  .su-light .su-dot{background:#cfd7e6}
+  .su-light .su-dot.on{background:#1a9e6a}
+  .su-pat{background:#111a2e;border:1px solid #1f2a44;border-radius:16px;padding:14px}
+  .su-pat svg{width:100%;height:auto;display:block;background:#0b1222;border-radius:10px}
+  .su-pat h4{font-size:15px;margin-top:10px;color:#fff}
+  .su-pat p{font-size:12.5px;color:#8f9bb3}
+  .su-pat p.su-bull{color:#00d680;font-weight:500}.su-pat p.su-bear{color:#ff4d6d;font-weight:500}
+
+  /* REVIEWS */
+  .su-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .su-rev{background:#111a2e;border:1px solid #1f2a44;border-radius:16px;padding:22px 18px;text-align:left}
+  .su-stars{color:#ffc93c;font-size:16px;letter-spacing:2px}
+  .su-rev p{font-size:14.5px;color:#cdd5e4;margin:10px 0 14px;font-style:italic}
+  .su-user{display:flex;align-items:center;gap:10px}
+  .su-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:#04110a;background:linear-gradient(135deg,#00d680,#00a3ff)}
+  .su-user b{font-size:14px}
+
+  /* SOCIAL */
+  .su-social{display:flex;gap:16px;justify-content:center}
+  .su-social a{width:54px;height:54px;border-radius:50%;background:#111a2e;border:1px solid #1f2a44;
+    display:flex;align-items:center;justify-content:center;transition:.25s}
+  .su-social a:hover{border-color:#00d680;transform:translateY(-3px)}
+  .su-social svg{width:24px;height:24px;fill:#e6eaf2}
+
+  /* DISCLAIMER */
+  .su-disc{background:#0d1526;border:1px solid #2a1f2a;border-left:4px solid #ff4d6d;border-radius:12px;
+    padding:18px 20px;text-align:left;font-size:12.5px;color:#8f9bb3}
+  .su-disc h5{font-size:14px;color:#ff8fa3;margin-bottom:8px}
+  .su-foot{text-align:center;font-size:12px;color:#5d6a85;margin-top:22px}
+
+  /* THEME TOGGLE */
+  .su-theme{position:fixed;top:16px;right:16px;z-index:999;width:48px;height:48px;border-radius:50%;
+    border:1px solid #1f2a44;background:#111a2e;cursor:pointer;font-size:22px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:.25s}
+  .su-theme:hover{transform:rotate(20deg) scale(1.08)}
+  body,.su-card,.su-pat,.su-rev,.su-social a,.su-disc,.su-select,.su-logo{transition:background-color .3s,color .3s,border-color .3s}
+
+  /* ===== LIGHT MODE ===== */
+  body.su-light{background-color:#f4f7fb;color:#1a2238;
+    background-image:radial-gradient(circle at 20% 0%,rgba(0,200,120,.10),transparent 45%),radial-gradient(circle at 90% 30%,rgba(0,140,255,.08),transparent 40%)}
+  .su-light .su-theme{background:#fff;border-color:#dde3ee;box-shadow:0 4px 16px rgba(20,40,80,.12)}
+  .su-light .su-logo{background:#fff;box-shadow:0 0 30px rgba(0,180,110,.18)}
+  .su-light .su-logo span{color:#8a96ad}
+  .su-light .su-b1{color:#00a862}
+  .su-light .su-b2{color:#000000}
+  .su-light .su-tag{color:#5b6884}
+  .su-light .su-card,.su-light .su-pat,.su-light .su-rev,.su-light .su-social a{background:#fff;border-color:#dde3ee;box-shadow:0 4px 18px rgba(20,40,80,.06)}
+  .su-light .su-joinbox{border-color:rgba(0,168,98,.45)}
+  .su-light .su-h2,.su-light .su-pat h4{color:#111a2e}
+  .su-light .su-h2 b,.su-light .su-bull,.su-light .su-msg{color:#00a862}
+  .su-light .su-about p{color:#4a5672}
+  .su-light .su-select{background-color:#f2fbf6;border-color:#7fd3ab;color:#2b3a55}
+  .su-light .su-joinbox{border-color:#1a9e6a}
+  .su-light .su-step{color:#0e8a5a}
+  .su-light .su-q{color:#111a2e}
+  .su-light .su-tg-note,.su-light .su-trust{color:#5b6884}
+  .su-light .su-tg:disabled{background:#e3e8e6;color:#4f5f58}
+  .su-light .su-select option{background:#fff;color:#1a2238}
+  .su-light .su-pat svg{background:#f4f7fb}
+  .su-cdl .su-cu{fill:#00d680;stroke:#00d680}
+  .su-cdl .su-cd{fill:#ff4d6d;stroke:#ff4d6d}
+  .su-light .su-cdl .su-cu{fill:#16a34a;stroke:#16a34a}
+  .su-light .su-cdl .su-cd{fill:#e0284a;stroke:#e0284a}
+  .su-light .su-pat line:not(.su-cu):not(.su-cd){stroke:#d49b00}
+  .su-light .su-pat text,.su-light .su-pat circle{fill:#b78400;stroke-width:1.5}
+  .su-light .su-pat circle{fill:none;stroke:#d49b00}
+  .su-light .su-pat p{color:#6b7790}
+  .su-light .su-pat p.su-bull{color:#00a862}.su-light .su-pat p.su-bear{color:#e0284a}
+  .su-light .su-bear,.su-light .su-msg.su-err{color:#e0284a}
+  .su-light .su-rev p{color:#3a4663}
+  .su-light .su-stars{color:#f0a800}
+  .su-light .su-social svg{fill:#1a2238}
+  .su-light .su-disc{background:#fff5f6;border-color:#f3d6db;border-left-color:#e0284a;color:#5b6884}
+  .su-light .su-disc h5{color:#c81e3f}
+  .su-light .su-foot{color:#8a96ad}
+  .su-light .su-tg:disabled{background:#dde3ee;color:#8a96ad}
+
+  @media(max-width:720px){
+    .su-brand{font-size:34px}
+    .su-grid .su-pat{flex:0 0 80%;scroll-snap-align:center}
+    .su-prev{left:-6px}.su-next{right:-6px}
+    .su-reviews{grid-template-columns:1fr}
+  }
+  @media(max-width:420px){.su-tg{font-size:17px;padding:15px 30px}}
+</style>
+<!-- Meta Pixel (PageView only — the Lead event is sent by the server on a verified join) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', "1710014364091243", {}, { autoConfig: false });
+fbq('track', 'PageView');
+</script>
+</head>
+<body>
+<script>
+  // Apply saved / system theme before the page paints (prevents a dark→light flash)
+  (function(){
+    var t=null; try{ t=localStorage.getItem('suTheme'); }catch(e){}
+    if(!t){ t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'; }
+    if(t==='light') document.body.classList.add('su-light');
+  })();
+</script>
+<button class="su-theme" id="suTheme" onclick="suToggleTheme()" aria-label="Switch dark / light mode">☀️</button>
+<div class="su-wrap">
+
+  <!-- LOGO + BRAND -->
+  <div class="su-section">
+    <div class="su-logo">
+      <img src="https://i.ibb.co/rKbkpJvd/Picsart-26-11-26-00-26-55-413.jpg" alt="Stox University Logo">
+    </div>
+    <h1 class="su-brand"><span class="su-b1">Stox</span> <span class="su-b2">University</span></h1>
+    <div class="su-tag">Learn. Trade. Grow.</div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="su-section">
+    <div class="su-hero">
+      <div class="su-pill">📈 Free Telegram Community</div>
+      <h2 class="su-hero-h">Learn <b>Equity Trading</b> the Right Way</h2>
+      <p>Understand the stock market step by step — charts, price action, risk management and trading discipline, explained in simple language.</p>
+    </div>
+  </div>
+
+  <!-- QUESTION + TELEGRAM BOX -->
+  <div class="su-section">
+    <div class="su-card su-joinbox">
+      <div class="su-qwrap" id="suQwrap">
+        <div class="su-step">STEP 1 OF 2</div>
+        <label class="su-q" for="suSelect">Do you do trading?</label>
+        <select class="su-select" id="suSelect" onchange="suAnswer(this.value)">
+          <option value="">👇 Select your answer</option>
+          <option value="yes">👍 Yes, I do trading</option>
+          <option value="no">🙋 No, I'm new to trading</option>
+        </select>
+        <div class="su-msg" id="suMsg"></div>
+      </div>
+
+      <div class="su-step">STEP 2 OF 2</div>
+      <button class="su-tg su-blink" id="suTg" onclick="suJoin()">
+        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        <span id="suTgText">Join Our Community</span>
+      </button>
+      <a id="telegramBtn" href="#tg-join" target="_blank" rel="noopener" style="display:none" aria-hidden="true"></a>
+      <div class="su-tg-note" id="suTgNote"></div>
+      <div class="su-trust">100% free • Education only • No paid tips</div>
+    </div>
+  </div>
+
+  <!-- CHART PATTERNS -->
+  <div class="su-section">
+    <h2 class="su-h2">Price Action <b>Chart Patterns</b></h2>
+    <div class="su-car">
+    <button class="su-arrow su-prev" onclick="suSlide(-1)" aria-label="Previous">&#10094;</button>
+    <div class="su-grid" id="suTrack">
+
+      <div class="su-pat">
+        <svg viewBox="0 0 200 110">
+          <line x1="0" y1="45" x2="200" y2="45" stroke="#ffc93c" stroke-dasharray="4 3" stroke-width="1"/>
+          <g class="su-cdl"><line class="su-cu" x1="10.0" y1="16.9" x2="10.0" y2="28.6" stroke-width="1"/><rect class="su-cu" x="6.5" y="19.5" width="7.0" height="4.5" rx="0.8"/><line class="su-cd" x1="21.2" y1="15.3" x2="21.2" y2="46.6" stroke-width="1"/><rect class="su-cd" x="17.8" y="19.5" width="7.0" height="23.6" rx="0.8"/><line class="su-cd" x1="32.5" y1="39.1" x2="32.5" y2="69.6" stroke-width="1"/><rect class="su-cd" x="29.0" y="43.1" width="7.0" height="24.3" rx="0.8"/><line class="su-cd" x1="43.8" y1="65.1" x2="43.8" y2="82.2" stroke-width="1"/><rect class="su-cd" x="40.3" y="67.4" width="7.0" height="12.4" rx="0.8"/><line class="su-cu" x1="55.0" y1="59.5" x2="55.0" y2="82.3" stroke-width="1"/><rect class="su-cu" x="51.5" y="64.8" width="7.0" height="15.0" rx="0.8"/><line class="su-cu" x1="66.2" y1="44.7" x2="66.2" y2="70.6" stroke-width="1"/><rect class="su-cu" x="62.8" y="49.2" width="7.0" height="15.6" rx="0.8"/><line class="su-cd" x1="77.5" y1="45.6" x2="77.5" y2="61.1" stroke-width="1"/><rect class="su-cd" x="74.0" y="49.2" width="7.0" height="6.1" rx="0.8"/><line class="su-cd" x1="88.8" y1="49.8" x2="88.8" y2="71.8" stroke-width="1"/><rect class="su-cd" x="85.3" y="55.2" width="7.0" height="13.4" rx="0.8"/><line class="su-cd" x1="100.0" y1="66.2" x2="100.0" y2="87.2" stroke-width="1"/><rect class="su-cd" x="96.5" y="68.6" width="7.0" height="15.3" rx="0.8"/><line class="su-cu" x1="111.2" y1="68.2" x2="111.2" y2="88.3" stroke-width="1"/><rect class="su-cu" x="107.8" y="70.9" width="7.0" height="13.0" rx="0.8"/><line class="su-cu" x1="122.5" y1="51.9" x2="122.5" y2="75.1" stroke-width="1"/><rect class="su-cu" x="119.0" y="55.4" width="7.0" height="15.5" rx="0.8"/><line class="su-cu" x1="133.8" y1="40.2" x2="133.8" y2="58.2" stroke-width="1"/><rect class="su-cu" x="130.3" y="42.4" width="7.0" height="13.0" rx="0.8"/><line class="su-cu" x1="145.0" y1="37.2" x2="145.0" y2="46.8" stroke-width="1"/><rect class="su-cu" x="141.5" y="40.4" width="7.0" height="2.0" rx="0.8"/><line class="su-cu" x1="156.2" y1="32.9" x2="156.2" y2="45.6" stroke-width="1"/><rect class="su-cu" x="152.8" y="36.1" width="7.0" height="4.3" rx="0.8"/><line class="su-cu" x1="167.5" y1="26.4" x2="167.5" y2="40.4" stroke-width="1"/><rect class="su-cu" x="164.0" y="29.3" width="7.0" height="6.8" rx="0.8"/><line class="su-cu" x1="178.8" y1="14.0" x2="178.8" y2="34.3" stroke-width="1"/><rect class="su-cu" x="175.3" y="19.5" width="7.0" height="9.9" rx="0.8"/><line class="su-cu" x1="190.0" y1="3.4" x2="190.0" y2="21.9" stroke-width="1"/><rect class="su-cu" x="186.5" y="9.4" width="7.0" height="10.1" rx="0.8"/></g>
+          <text x="140" y="58" fill="#ffc93c" font-size="8">Neckline</text>
+        </svg>
+        <h4>Double Bottom</h4><p class="su-bull">Bullish reversal</p>
+      </div>
+
+      <div class="su-pat">
+        <svg viewBox="0 0 200 110">
+          <line x1="0" y1="65" x2="200" y2="65" stroke="#ffc93c" stroke-dasharray="4 3" stroke-width="1"/>
+          <g class="su-cdl"><line class="su-cu" x1="10.0" y1="84.7" x2="10.0" y2="96.6" stroke-width="1"/><rect class="su-cu" x="6.5" y="89.8" width="7.1" height="4.2" rx="0.8"/><line class="su-cu" x1="21.4" y1="70.7" x2="21.4" y2="94.4" stroke-width="1"/><rect class="su-cu" x="17.8" y="72.9" width="7.1" height="16.8" rx="0.8"/><line class="su-cu" x1="32.8" y1="52.4" x2="32.8" y2="78.4" stroke-width="1"/><rect class="su-cu" x="29.2" y="56.7" width="7.1" height="16.2" rx="0.8"/><line class="su-cu" x1="44.1" y1="43.8" x2="44.1" y2="61.0" stroke-width="1"/><rect class="su-cu" x="40.6" y="48.6" width="7.1" height="8.1" rx="0.8"/><line class="su-cd" x1="55.5" y1="44.7" x2="55.5" y2="66.1" stroke-width="1"/><rect class="su-cd" x="52.0" y="48.6" width="7.1" height="12.2" rx="0.8"/><line class="su-cu" x1="66.9" y1="52.6" x2="66.9" y2="65.4" stroke-width="1"/><rect class="su-cu" x="63.3" y="56.5" width="7.1" height="4.2" rx="0.8"/><line class="su-cu" x1="78.2" y1="32.8" x2="78.2" y2="61.1" stroke-width="1"/><rect class="su-cu" x="74.7" y="37.6" width="7.1" height="18.9" rx="0.8"/><line class="su-cu" x1="89.6" y1="18.9" x2="89.6" y2="40.7" stroke-width="1"/><rect class="su-cu" x="86.1" y="24.2" width="7.1" height="13.5" rx="0.8"/><line class="su-cd" x1="101.0" y1="22.1" x2="101.0" y2="30.0" stroke-width="1"/><rect class="su-cd" x="97.5" y="24.2" width="7.1" height="2.0" rx="0.8"/><line class="su-cd" x1="112.4" y1="23.7" x2="112.4" y2="41.1" stroke-width="1"/><rect class="su-cd" x="108.8" y="26.2" width="7.1" height="12.7" rx="0.8"/><line class="su-cd" x1="123.8" y1="36.3" x2="123.8" y2="59.9" stroke-width="1"/><rect class="su-cd" x="120.2" y="38.8" width="7.1" height="18.1" rx="0.8"/><line class="su-cd" x1="135.1" y1="51.4" x2="135.1" y2="61.9" stroke-width="1"/><rect class="su-cd" x="131.6" y="56.9" width="7.1" height="2.7" rx="0.8"/><line class="su-cu" x1="146.5" y1="44.1" x2="146.5" y2="65.1" stroke-width="1"/><rect class="su-cu" x="143.0" y="48.3" width="7.1" height="11.2" rx="0.8"/><line class="su-cd" x1="157.9" y1="42.9" x2="157.9" y2="56.2" stroke-width="1"/><rect class="su-cd" x="154.3" y="48.3" width="7.1" height="4.8" rx="0.8"/><line class="su-cd" x1="169.2" y1="49.7" x2="169.2" y2="67.8" stroke-width="1"/><rect class="su-cd" x="165.7" y="53.1" width="7.1" height="9.1" rx="0.8"/><line class="su-cd" x1="180.6" y1="59.6" x2="180.6" y2="84.2" stroke-width="1"/><rect class="su-cd" x="177.1" y="62.2" width="7.1" height="19.2" rx="0.8"/><line class="su-cd" x1="192.0" y1="78.5" x2="192.0" y2="103.1" stroke-width="1"/><rect class="su-cd" x="188.5" y="81.5" width="7.1" height="17.7" rx="0.8"/></g>
+          <text x="5" y="78" fill="#ffc93c" font-size="8">Neckline</text>
+        </svg>
+        <h4>Head &amp; Shoulders</h4><p class="su-bear">Bearish reversal</p>
+      </div>
+
+      <div class="su-pat">
+        <svg viewBox="0 0 200 110">
+          <line x1="50" y1="22" x2="105" y2="38" stroke="#ffc93c" stroke-dasharray="4 3" stroke-width="1"/>
+          <line x1="55" y1="40" x2="105" y2="55" stroke="#ffc93c" stroke-dasharray="4 3" stroke-width="1"/>
+          <g class="su-cdl"><line class="su-cu" x1="10.0" y1="95.2" x2="10.0" y2="104.0" stroke-width="1"/><rect class="su-cu" x="6.5" y="98.3" width="7.0" height="3.7" rx="0.8"/><line class="su-cu" x1="21.2" y1="73.7" x2="21.2" y2="102.5" stroke-width="1"/><rect class="su-cu" x="17.8" y="77.2" width="7.0" height="21.0" rx="0.8"/><line class="su-cu" x1="32.5" y1="53.5" x2="32.5" y2="81.3" stroke-width="1"/><rect class="su-cu" x="29.0" y="58.3" width="7.0" height="18.9" rx="0.8"/><line class="su-cu" x1="43.8" y1="32.1" x2="43.8" y2="60.5" stroke-width="1"/><rect class="su-cu" x="40.3" y="36.8" width="7.0" height="21.5" rx="0.8"/><line class="su-cu" x1="55.0" y1="28.2" x2="55.0" y2="42.3" stroke-width="1"/><rect class="su-cu" x="51.5" y="33.3" width="7.0" height="3.5" rx="0.8"/><line class="su-cd" x1="66.2" y1="29.7" x2="66.2" y2="42.9" stroke-width="1"/><rect class="su-cd" x="62.8" y="33.3" width="7.0" height="6.1" rx="0.8"/><line class="su-cu" x1="77.5" y1="30.3" x2="77.5" y2="41.6" stroke-width="1"/><rect class="su-cu" x="74.0" y="34.8" width="7.0" height="4.5" rx="0.8"/><line class="su-cd" x1="88.8" y1="32.0" x2="88.8" y2="48.9" stroke-width="1"/><rect class="su-cd" x="85.3" y="34.8" width="7.0" height="11.4" rx="0.8"/><line class="su-cu" x1="100.0" y1="37.3" x2="100.0" y2="48.2" stroke-width="1"/><rect class="su-cu" x="96.5" y="39.5" width="7.0" height="6.7" rx="0.8"/><line class="su-cd" x1="111.2" y1="37.1" x2="111.2" y2="48.0" stroke-width="1"/><rect class="su-cd" x="107.8" y="39.5" width="7.0" height="5.1" rx="0.8"/><line class="su-cu" x1="122.5" y1="32.4" x2="122.5" y2="49.0" stroke-width="1"/><rect class="su-cu" x="119.0" y="37.9" width="7.0" height="6.6" rx="0.8"/><line class="su-cu" x1="133.8" y1="28.2" x2="133.8" y2="41.3" stroke-width="1"/><rect class="su-cu" x="130.3" y="31.2" width="7.0" height="6.7" rx="0.8"/><line class="su-cu" x1="145.0" y1="22.3" x2="145.0" y2="36.6" stroke-width="1"/><rect class="su-cu" x="141.5" y="24.8" width="7.0" height="6.5" rx="0.8"/><line class="su-cu" x1="156.2" y1="17.4" x2="156.2" y2="28.7" stroke-width="1"/><rect class="su-cu" x="152.8" y="21.3" width="7.0" height="3.5" rx="0.8"/><line class="su-cu" x1="167.5" y1="12.2" x2="167.5" y2="24.7" stroke-width="1"/><rect class="su-cu" x="164.0" y="14.6" width="7.0" height="6.7" rx="0.8"/><line class="su-cu" x1="178.8" y1="5.9" x2="178.8" y2="17.3" stroke-width="1"/><rect class="su-cu" x="175.3" y="11.2" width="7.0" height="3.4" rx="0.8"/><line class="su-cu" x1="190.0" y1="0.8" x2="190.0" y2="15.3" stroke-width="1"/><rect class="su-cu" x="186.5" y="6.6" width="7.0" height="4.7" rx="0.8"/></g>
+        </svg>
+        <h4>Bull Flag</h4><p class="su-bull">Bullish continuation</p>
+      </div>
+
+      <div class="su-pat">
+        <svg viewBox="0 0 200 110">
+          <line x1="20" y1="25" x2="160" y2="25" stroke="#ffc93c" stroke-dasharray="4 3" stroke-width="1"/>
+          <line x1="15" y1="95" x2="155" y2="28" stroke="#ffc93c" stroke-dasharray="4 3" stroke-width="1"/>
+          <g class="su-cdl"><line class="su-cu" x1="15.0" y1="89.8" x2="15.0" y2="101.1" stroke-width="1"/><rect class="su-cu" x="11.6" y="93.9" width="6.8" height="5.1" rx="0.8"/><line class="su-cu" x1="25.9" y1="58.5" x2="25.9" y2="99.4" stroke-width="1"/><rect class="su-cu" x="22.5" y="64.5" width="6.8" height="29.5" rx="0.8"/><line class="su-cu" x1="36.9" y1="31.3" x2="36.9" y2="67.9" stroke-width="1"/><rect class="su-cu" x="33.5" y="34.3" width="6.8" height="30.1" rx="0.8"/><line class="su-cd" x1="47.8" y1="29.3" x2="47.8" y2="44.8" stroke-width="1"/><rect class="su-cd" x="44.4" y="34.3" width="6.8" height="6.4" rx="0.8"/><line class="su-cd" x1="58.8" y1="37.4" x2="58.8" y2="68.8" stroke-width="1"/><rect class="su-cd" x="55.4" y="40.7" width="6.8" height="25.2" rx="0.8"/><line class="su-cu" x1="69.7" y1="53.1" x2="69.7" y2="71.3" stroke-width="1"/><rect class="su-cu" x="66.3" y="59.0" width="6.8" height="6.9" rx="0.8"/><line class="su-cu" x1="80.6" y1="34.0" x2="80.6" y2="64.0" stroke-width="1"/><rect class="su-cu" x="77.2" y="39.2" width="6.8" height="19.8" rx="0.8"/><line class="su-cu" x1="91.6" y1="25.5" x2="91.6" y2="42.7" stroke-width="1"/><rect class="su-cu" x="88.2" y="29.5" width="6.8" height="9.7" rx="0.8"/><line class="su-cd" x1="102.5" y1="27.4" x2="102.5" y2="48.5" stroke-width="1"/><rect class="su-cd" x="99.1" y="29.5" width="6.8" height="15.8" rx="0.8"/><line class="su-cd" x1="113.4" y1="39.5" x2="113.4" y2="51.1" stroke-width="1"/><rect class="su-cd" x="110.0" y="45.3" width="6.8" height="2.0" rx="0.8"/><line class="su-cu" x1="124.4" y1="25.8" x2="124.4" y2="53.2" stroke-width="1"/><rect class="su-cu" x="121.0" y="31.7" width="6.8" height="15.6" rx="0.8"/><line class="su-cu" x1="135.3" y1="26.8" x2="135.3" y2="34.5" stroke-width="1"/><rect class="su-cu" x="131.9" y="29.7" width="6.8" height="2.0" rx="0.8"/><line class="su-cd" x1="146.2" y1="25.3" x2="146.2" y2="40.2" stroke-width="1"/><rect class="su-cd" x="142.9" y="29.7" width="6.8" height="4.8" rx="0.8"/><line class="su-cu" x1="157.2" y1="21.4" x2="157.2" y2="39.2" stroke-width="1"/><rect class="su-cu" x="153.8" y="25.4" width="6.8" height="9.2" rx="0.8"/><line class="su-cu" x1="168.1" y1="16.8" x2="168.1" y2="30.0" stroke-width="1"/><rect class="su-cu" x="164.7" y="19.1" width="6.8" height="6.2" rx="0.8"/><line class="su-cu" x1="179.1" y1="8.2" x2="179.1" y2="24.1" stroke-width="1"/><rect class="su-cu" x="175.7" y="13.3" width="6.8" height="5.8" rx="0.8"/><line class="su-cu" x1="190.0" y1="3.2" x2="190.0" y2="18.5" stroke-width="1"/><rect class="su-cu" x="186.6" y="5.9" width="6.8" height="7.4" rx="0.8"/></g>
+        </svg>
+        <h4>Ascending Triangle</h4><p class="su-bull">Bullish breakout</p>
+      </div>
+
+      <div class="su-pat">
+        <svg viewBox="0 0 200 110">
+          <line x1="10" y1="25" x2="160" y2="25" stroke="#ffc93c" stroke-dasharray="4 3" stroke-width="1"/>
+          <g class="su-cdl"><line class="su-cu" x1="10.0" y1="20.0" x2="10.0" y2="33.2" stroke-width="1"/><rect class="su-cu" x="6.9" y="24.9" width="6.2" height="4.1" rx="0.8"/><line class="su-cd" x1="20.0" y1="20.8" x2="20.0" y2="44.8" stroke-width="1"/><rect class="su-cd" x="16.9" y="24.9" width="6.2" height="15.7" rx="0.8"/><line class="su-cd" x1="30.0" y1="38.2" x2="30.0" y2="58.7" stroke-width="1"/><rect class="su-cd" x="26.9" y="40.6" width="6.2" height="13.8" rx="0.8"/><line class="su-cd" x1="40.0" y1="51.3" x2="40.0" y2="66.8" stroke-width="1"/><rect class="su-cd" x="36.9" y="54.4" width="6.2" height="7.3" rx="0.8"/><line class="su-cd" x1="50.0" y1="57.5" x2="50.0" y2="73.0" stroke-width="1"/><rect class="su-cd" x="46.9" y="61.7" width="6.2" height="6.2" rx="0.8"/><line class="su-cd" x1="60.0" y1="64.1" x2="60.0" y2="75.6" stroke-width="1"/><rect class="su-cd" x="56.9" y="67.9" width="6.2" height="3.3" rx="0.8"/><line class="su-cu" x1="70.0" y1="64.7" x2="70.0" y2="76.0" stroke-width="1"/><rect class="su-cu" x="66.9" y="68.8" width="6.2" height="2.4" rx="0.8"/><line class="su-cu" x1="80.0" y1="60.1" x2="80.0" y2="72.7" stroke-width="1"/><rect class="su-cu" x="76.9" y="64.2" width="6.2" height="4.5" rx="0.8"/><line class="su-cu" x1="90.0" y1="53.4" x2="90.0" y2="69.7" stroke-width="1"/><rect class="su-cu" x="86.9" y="58.2" width="6.2" height="6.1" rx="0.8"/><line class="su-cu" x1="100.0" y1="44.6" x2="100.0" y2="62.4" stroke-width="1"/><rect class="su-cu" x="96.9" y="47.6" width="6.2" height="10.5" rx="0.8"/><line class="su-cu" x1="110.0" y1="28.8" x2="110.0" y2="50.2" stroke-width="1"/><rect class="su-cu" x="106.9" y="34.1" width="6.2" height="13.5" rx="0.8"/><line class="su-cu" x1="120.0" y1="26.6" x2="120.0" y2="36.4" stroke-width="1"/><rect class="su-cu" x="116.9" y="30.4" width="6.2" height="3.7" rx="0.8"/><line class="su-cd" x1="130.0" y1="28.1" x2="130.0" y2="44.8" stroke-width="1"/><rect class="su-cd" x="126.9" y="30.4" width="6.2" height="9.7" rx="0.8"/><line class="su-cu" x1="140.0" y1="30.4" x2="140.0" y2="42.7" stroke-width="1"/><rect class="su-cu" x="136.9" y="36.0" width="6.2" height="4.1" rx="0.8"/><line class="su-cd" x1="150.0" y1="31.4" x2="150.0" y2="42.0" stroke-width="1"/><rect class="su-cd" x="146.9" y="36.0" width="6.2" height="3.5" rx="0.8"/><line class="su-cu" x1="160.0" y1="28.1" x2="160.0" y2="42.3" stroke-width="1"/><rect class="su-cu" x="156.9" y="34.0" width="6.2" height="5.5" rx="0.8"/><line class="su-cu" x1="170.0" y1="21.7" x2="170.0" y2="37.9" stroke-width="1"/><rect class="su-cu" x="166.9" y="25.3" width="6.2" height="8.7" rx="0.8"/><line class="su-cu" x1="180.0" y1="11.1" x2="180.0" y2="27.9" stroke-width="1"/><rect class="su-cu" x="176.9" y="16.4" width="6.2" height="8.8" rx="0.8"/><line class="su-cu" x1="190.0" y1="1.7" x2="190.0" y2="19.8" stroke-width="1"/><rect class="su-cu" x="186.9" y="5.8" width="6.2" height="10.6" rx="0.8"/></g>
+        </svg>
+        <h4>Cup &amp; Handle</h4><p class="su-bull">Bullish continuation</p>
+      </div>
+
+      <div class="su-pat">
+        <svg viewBox="0 0 200 110">
+          <line x1="0" y1="50" x2="200" y2="50" stroke="#ffc93c" stroke-dasharray="4 3" stroke-width="1"/>
+          <g class="su-cdl"><line class="su-cu" x1="10.0" y1="82.3" x2="10.0" y2="97.9" stroke-width="1"/><rect class="su-cu" x="6.5" y="87.5" width="7.0" height="4.5" rx="0.8"/><line class="su-cu" x1="21.2" y1="63.8" x2="21.2" y2="93.3" stroke-width="1"/><rect class="su-cu" x="17.8" y="67.4" width="7.0" height="20.1" rx="0.8"/><line class="su-cu" x1="32.5" y1="53.7" x2="32.5" y2="69.9" stroke-width="1"/><rect class="su-cu" x="29.0" y="56.4" width="7.0" height="11.0" rx="0.8"/><line class="su-cd" x1="43.8" y1="50.8" x2="43.8" y2="76.8" stroke-width="1"/><rect class="su-cd" x="40.3" y="56.4" width="7.0" height="15.2" rx="0.8"/><line class="su-cd" x1="55.0" y1="66.3" x2="55.0" y2="80.0" stroke-width="1"/><rect class="su-cd" x="51.5" y="71.6" width="7.0" height="2.5" rx="0.8"/><line class="su-cu" x1="66.2" y1="56.9" x2="66.2" y2="78.3" stroke-width="1"/><rect class="su-cu" x="62.8" y="60.3" width="7.0" height="13.8" rx="0.8"/><line class="su-cu" x1="77.5" y1="54.9" x2="77.5" y2="66.2" stroke-width="1"/><rect class="su-cu" x="74.0" y="57.0" width="7.0" height="3.3" rx="0.8"/><line class="su-cd" x1="88.8" y1="52.9" x2="88.8" y2="76.8" stroke-width="1"/><rect class="su-cd" x="85.3" y="57.0" width="7.0" height="14.1" rx="0.8"/><line class="su-cu" x1="100.0" y1="46.3" x2="100.0" y2="76.4" stroke-width="1"/><rect class="su-cu" x="96.5" y="51.8" width="7.0" height="19.3" rx="0.8"/><line class="su-cu" x1="111.2" y1="25.6" x2="111.2" y2="55.0" stroke-width="1"/><rect class="su-cu" x="107.8" y="28.6" width="7.0" height="23.2" rx="0.8"/><line class="su-cd" x1="122.5" y1="24.3" x2="122.5" y2="34.8" stroke-width="1"/><rect class="su-cd" x="119.0" y="28.6" width="7.0" height="3.1" rx="0.8"/><line class="su-cd" x1="133.8" y1="29.2" x2="133.8" y2="53.6" stroke-width="1"/><rect class="su-cd" x="130.3" y="31.7" width="7.0" height="16.3" rx="0.8"/><line class="su-cu" x1="145.0" y1="32.7" x2="145.0" y2="52.3" stroke-width="1"/><rect class="su-cu" x="141.5" y="36.6" width="7.0" height="11.4" rx="0.8"/><line class="su-cu" x1="156.2" y1="20.9" x2="156.2" y2="42.2" stroke-width="1"/><rect class="su-cu" x="152.8" y="24.6" width="7.0" height="12.0" rx="0.8"/><line class="su-cu" x1="167.5" y1="13.4" x2="167.5" y2="28.7" stroke-width="1"/><rect class="su-cu" x="164.0" y="17.6" width="7.0" height="7.0" rx="0.8"/><line class="su-cu" x1="178.8" y1="6.6" x2="178.8" y2="20.3" stroke-width="1"/><rect class="su-cu" x="175.3" y="10.3" width="7.0" height="7.2" rx="0.8"/><line class="su-cu" x1="190.0" y1="-0.7" x2="190.0" y2="13.0" stroke-width="1"/><rect class="su-cu" x="186.5" y="4.5" width="7.0" height="5.8" rx="0.8"/></g>
+          <circle cx="135" cy="50" r="4" fill="none" stroke="#ffc93c" stroke-width="1.5"/>
+          <text x="118" y="64" fill="#ffc93c" font-size="8">Retest</text>
+        </svg>
+        <h4>Breakout &amp; Retest</h4><p class="su-bull">Trend confirmation</p>
+      </div>
+
+    </div>
+    <button class="su-arrow su-next" onclick="suSlide(1)" aria-label="Next">&#10095;</button>
+    </div>
+    <div class="su-dots" id="suDots"></div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="su-section">
+    <h2 class="su-h2">What Our <b>Members</b> Say</h2>
+    <div class="su-reviews">
+      <div class="su-rev">
+        <div class="su-stars">★★★★★</div>
+        <p>"best group for learning swing &amp; postitional trade"</p>
+        <div class="su-user"><div class="su-av">R</div><b>Rahim</b></div>
+      </div>
+      <div class="su-rev">
+        <div class="su-stars">★★★★★</div>
+        <p>"thankfull i got this channel"</p>
+        <div class="su-user"><div class="su-av">A</div><b>Arnav</b></div>
+      </div>
+      <div class="su-rev">
+        <div class="su-stars">★★★★★</div>
+        <p>"learning a lot from this !!"</p>
+        <div class="su-user"><div class="su-av">S</div><b>Simran</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="su-section">
+    <h2 class="su-h2">Follow <b>Us</b></h2>
+    <div class="su-social">
+      <a href="https://x.com/YOUR_HANDLE" target="_blank" rel="noopener" aria-label="X">
+        <svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+      </a>
+      <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
+      </a>
+      <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="su-disc">
+    <h5>⚠️ Disclaimer</h5>
+    Stox University is an educational platform only. We are NOT SEBI registered investment advisors or research analysts. All content shared on this website, Telegram channel and social media is for educational and informational purposes only and should not be considered as investment advice, buy/sell recommendations or tips. Trading and investing in the stock market involves substantial risk, and you may lose part or all of your capital. Past performance is not indicative of future results. Please do your own research and consult a SEBI-registered financial advisor before making any investment decisions. We are not responsible for any profit or loss arising from the use of this content.
+  </div>
+  <div class="su-foot">© 2026 Stox University. All rights reserved.</div>
+
+</div>
+
+<script>
+  // 👉 Replace with your Telegram link
+  var SU_TELEGRAM_LINK = "https://t.me/YOUR_TELEGRAM_LINK";
+
+  var suJoined = false;
+
+  // ===== CHART PATTERN CAROUSEL =====
+  var suTrack = document.getElementById('suTrack');
+  var suCards = suTrack.querySelectorAll('.su-pat');
+  var suDotsBox = document.getElementById('suDots');
+  var suPos = [], suTimer, suPaused = false;
+
+  // Work out every scroll stop (centre on phone, left-aligned on computer)
+  function suBuild(){
+    var max = suTrack.scrollWidth - suTrack.clientWidth;
+    var center = window.innerWidth <= 720;
+    var list = [];
+    suCards.forEach(function(c){
+      var x = c.offsetLeft - suTrack.offsetLeft - (center ? (suTrack.clientWidth - c.offsetWidth)/2 : 0);
+      x = Math.max(0, Math.min(max, Math.round(x)));
+      if(!list.length || Math.abs(list[list.length-1] - x) > 4) list.push(x);
+    });
+    suPos = list;
+    suDotsBox.innerHTML = '';
+    suPos.forEach(function(_, i){
+      var d = document.createElement('button');
+      d.className = 'su-dot'; d.setAttribute('aria-label', 'Slide ' + (i+1));
+      d.onclick = function(){ suGo(i); suRestart(); };
+      suDotsBox.appendChild(d);
+    });
+    suUpdateDots();
+  }
+  function suCurrent(){
+    var best = 0, min = Infinity;
+    suPos.forEach(function(x, i){ var d = Math.abs(x - suTrack.scrollLeft); if(d < min){ min = d; best = i; } });
+    return best;
+  }
+  function suGo(i){
+    if(!suPos.length) return;
+    i = (i + suPos.length) % suPos.length;
+    suTrack.scrollTo({ left: suPos[i], behavior: 'smooth' });
+  }
+  function suSlide(dir){ suGo(suCurrent() + dir); suRestart(); }
+  function suUpdateDots(){
+    var cur = suCurrent();
+    suDotsBox.querySelectorAll('.su-dot').forEach(function(d, i){ d.classList.toggle('on', i === cur); });
+  }
+  function suRestart(){
+    clearInterval(suTimer);
+    suTimer = setInterval(function(){ if(!suPaused && !document.hidden) suGo(suCurrent() + 1); }, 3500);
+  }
+  suTrack.addEventListener('scroll', suUpdateDots, {passive:true});
+  suTrack.addEventListener('touchstart', function(){ suPaused = true; }, {passive:true});
+  suTrack.addEventListener('touchend', function(){ suPaused = false; suRestart(); });
+  suTrack.addEventListener('mouseenter', function(){ suPaused = true; });
+  suTrack.addEventListener('mouseleave', function(){ suPaused = false; });
+  var suRT; window.addEventListener('resize', function(){ clearTimeout(suRT); suRT = setTimeout(suBuild, 200); });
+  window.addEventListener('load', suBuild);
+  suBuild(); suRestart();
+
+  // ===== DARK / LIGHT MODE =====
+  function suApplyTheme(mode){
+    document.body.classList.toggle('su-light', mode === 'light');
+    document.getElementById('suTheme').textContent = mode === 'light' ? '🌙' : '☀️';
+  }
+  function suToggleTheme(){
+    var mode = document.body.classList.contains('su-light') ? 'dark' : 'light';
+    suApplyTheme(mode);
+    try{ localStorage.setItem('suTheme', mode); }catch(e){}
+  }
+  (function(){
+    var saved = null;
+    try{ saved = localStorage.getItem('suTheme'); }catch(e){}
+    if(!saved){ saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark'; }
+    suApplyTheme(saved);
+  })();
+
+  // Reset the dropdown on every page load/refresh
+  document.getElementById('suSelect').value = "";
+
+  function suAnswer(ans){
+    var msg = document.getElementById('suMsg');
+    msg.classList.remove('su-err');
+    if(ans === 'yes') msg.textContent = "Great! 💪 Join to sharpen your swing trading skills.";
+    else if(ans === 'no') msg.textContent = "Perfect start! 🚀 Join and learn swing trading from scratch.";
+    else msg.textContent = "";
+  }
+
+  function suJoin(){
+    if(suJoined) return;
+    var ans = document.getElementById('suSelect').value;
+
+    // Not answered → make the question blink
+    if(!ans){
+      var q = document.getElementById('suQwrap');
+      var msg = document.getElementById('suMsg');
+      q.classList.remove('su-qblink');
+      void q.offsetWidth; // restart animation
+      q.classList.add('su-qblink');
+      msg.classList.add('su-err');
+      msg.textContent = "⚠️ Please answer this question first";
+      return;
+    }
+
+    // Answered → open Telegram, then lock (resets on page refresh)
+    suJoined = true;
+    // Open the CrocX tracked join link; fall back to the direct Telegram link
+    var tracked = document.getElementById('telegramBtn');
+    if(tracked && tracked.getAttribute('href').indexOf('/join.php') !== -1) tracked.click();
+    else window.open(SU_TELEGRAM_LINK, '_blank');
+    var btn = document.getElementById('suTg');
+    btn.disabled = true;
+    btn.classList.remove('su-blink');
+    document.getElementById('suTgText').textContent = "Join link opened ✅";
+    document.getElementById('suTgNote').textContent = "🔄 Refresh the page and answer again to rejoin";
+    document.getElementById('suSelect').disabled = true;
+  }
+</script>
+<!-- CrocX tracking: counts landing page views + turns your Join button into a tracked Telegram link -->
+<script>
+(function () {
+  var BASE = "https://nepaliherbs.com", CLIENT = "stoxuniversity";
+  var p = new URLSearchParams(location.search), fbclid = p.get('fbclid') || '', cmp = p.get('cmp') || '';
+  if (cmp) document.cookie = 'cmp_' + CLIENT + '=' + encodeURIComponent(cmp) + ';path=/;max-age=86400';
+  else { var m = document.cookie.match(new RegExp('(?:^|; )cmp_' + CLIENT + '=([^;]*)')); try { cmp = m ? decodeURIComponent(m[1]) : ''; } catch (e) {} }
+  if (fbclid) document.cookie = 'fbclid_' + CLIENT + '=' + fbclid + ';path=/;max-age=86400';
+  new Image().src = BASE + '/track_view.php?client=' + encodeURIComponent(CLIENT) + '&cmp=' + encodeURIComponent(cmp) + '&fbclid=' + encodeURIComponent(fbclid);
+  if (!fbclid) { var fm = document.cookie.match(new RegExp('(?:^|; )fbclid_' + CLIENT + '=([^;]*)')); fbclid = fm ? fm[1] : ''; }
+  function ck(n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+  function url() { var fbp = ck('_fbp'), fbc = ck('_fbc');
+    return BASE + '/join.php?client=' + encodeURIComponent(CLIENT) + '&cmp=' + encodeURIComponent(cmp) + (fbclid ? '&fbclid=' + encodeURIComponent(fbclid) : '') + (fbp ? '&fbp=' + encodeURIComponent(fbp) : '') + (fbc ? '&fbc=' + encodeURIComponent(fbc) : ''); }
+  function wire() { document.querySelectorAll('#telegramBtn, .tg-join, a[href="#tg-join"], a[href*="/join.php?client="]').forEach(function (a) { a.setAttribute('href', url()); if (!a._tg) { a._tg = 1; a.addEventListener('click', function () { a.setAttribute('href', url()); }); } }); }
+  wire(); document.addEventListener('DOMContentLoaded', wire); window.addEventListener('load', wire);
+})();
+</script>
+</body>
+</html>
